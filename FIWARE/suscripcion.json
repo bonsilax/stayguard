@@ -1,0 +1,39 @@
+{
+    "description": "Historico de sensores StayGuard",
+    "subject": {
+        "entities": [
+            {
+                "id": "StayGuard01",
+                "type": "HomeMonitoring"
+            }
+        ],
+        "condition": {
+            "attrs": [
+                "doorOpen",
+                "windowOpen",
+                "waterLeak",
+                "waterLevel",
+                "temperature",
+                "relativeHumidity"
+            ]
+        }
+    },
+    "notification": {
+        "attrs": [
+            "doorOpen",
+            "windowOpen",
+            "waterLeak",
+            "waterLevel",
+            "temperature",
+            "relativeHumidity"
+        ],
+        "attrsFormat": "normalized",
+        "http": {
+            "url": "http://quantumleap:8668/v2/notify"
+        },
+        "metadata": [
+            "dateCreated",
+            "dateModified"
+        ]
+    }
+}

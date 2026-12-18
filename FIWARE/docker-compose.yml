@@ -1,0 +1,81 @@
+services:
+  orion:
+    image: fiware/orion:1.13.0
+    container_name: fiware-orion
+    ports:
+      - "1026:1026"
+    command: -logLevel DEBUG -noCache -dbhost mongo
+    depends_on:
+      - mongo
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://0.0.0.0:1026/version"]
+      interval: 1m
+      timeout: 10s
+      retries: 3
+    networks:
+      - fiware
+
+  mongo:
+    image: mongo:3.2
+    container_name: fiware-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+    networks:
+      - fiware
+
+  quantumleap:
+    image: fiware/quantum-leap:latest
+    container_name: fiware-quantumleap
+    restart: always
+    ports:
+      - "8668:8668"
+    depends_on:
+      - mongo
+      - orion
+      - crate
+    environment:
+      - CRATE_HOST=crate
+      - LOGLEVEL=DEBUG
+    networks:
+      - fiware
+
+  crate:
+    image: crate:4.6.7
+    container_name: fiware-crate
+    environment:
+      - CRATE_HEAP_SIZE=2g
+      - CRATE_JAVA_OPTS=-Dlog4j2.formatMsgNoLookups=true
+    ports:
+      # Admin UI
+      - "4200:4200"
+      # Transport protocol
+      - "4300:4300"
+    volumes:
+      - cratedata:/data
+    networks:
+      - fiware
+
+  grafana:
+    image: grafana/grafana:12.3.0
+    container_name: fiware-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      # Plugins compatibles y mantenidos
+      - GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-worldmap-panel
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - crate
+    networks:
+      - fiware
+
+volumes:
+  mongodata:
+  cratedata:
+
+networks:
+  fiware:
+    driver: bridge

@@ -1,0 +1,28 @@
+{
+    "id": "StayGuard01",
+    "type": "HomeMonitoring",
+    "doorOpen": {
+        "type": "Number",
+        "value": 0
+    },
+    "relativeHumidity": {
+        "type": "Number",
+        "value": 0
+    },
+    "temperature": {
+        "type": "Number",
+        "value": 0
+    },
+    "waterLeak": {
+        "type": "Number",
+        "value": 0
+    },
+    "waterLevel": {
+        "type": "Number",
+        "value": 0
+    },
+    "windowOpen": {
+        "type": "Number",
+        "value": 0
+    }
+}
